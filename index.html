@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>岳飛之少年時代 - 自學平台 (含朗讀)</title>
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --accent-color: #c0392b;
+            --bg-color: #f4f4f4;
+            --text-color: #333;
+            --white: #ffffff;
+            --border-radius: 8px;
+        }
+
+        body {
+            font-family: "Microsoft JhengHei", "PingFang TC", sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+        }
+
+        header {
+            background-color: var(--primary-color);
+            color: var(--white);
+            padding: 1rem;
+            text-align: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 1.5rem;
+        }
+
+        header p {
+            margin: 5px 0 0;
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 20px auto;
+            padding: 0 15px;
+        }
+
+        /* Tabs Navigation */
+        .tabs {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+            background: var(--white);
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+
+        .tab-btn {
+            background: none;
+            border: none;
+            padding: 15px 20px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: bold;
+            color: var(--primary-color);
+            transition: all 0.3s;
+            flex: 1;
+            text-align: center;
+            min-width: 100px;
+        }
+
+        .tab-btn:hover {
+            background-color: #ecf0f1;
+        }
+
+        .tab-btn.active {
+            background-color: var(--accent-color);
+            color: var(--white);
+        }
+
+        /* Tab Content */
+        .content-section {
+            display: none;
+            background: var(--white);
+            padding: 25px;
+            border-radius: var(--border-radius);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            animation: fadeIn 0.5s;
+        }
+
+        .content-section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h2 {
+            color: var(--primary-color);
+            border-bottom: 2px solid #eee;
+            padding-bottom: 10px;
+            margin-top: 0;
+        }
+
+        h3 {
+            color: var(--accent-color);
+            margin-top: 25px;
+        }
+
+        /* Audio Controls */
+        .audio-panel {
+            background-color: #eef2f3;
+            padding: 15px;
+            border-radius: var(--border-radius);
+            margin-bottom: 20px;
+            border-left: 5px solid var(--accent-color);
+        }
+
+        .audio-controls {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .audio-btn {
+            padding: 8px 15px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: background 0.2s;
+            color: white;
+        }
+
+        .btn-play { background-color: #27ae60; }
+        .btn-play:hover { background-color: #219150; }
+        
+        .btn-pause { background-color: #f39c12; }
+        .btn-pause:hover { background-color: #d68910; }
+
+        .btn-stop { background-color: #c0392b; }
+        .btn-stop:hover { background-color: #a93226; }
+
+        .speed-control {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.9rem;
+            margin-left: auto;
+        }
+
+        .status-msg {
+            font-size: 0.8rem;
+            color: #666;
+            margin-top: 5px;
+        }
+
+        /* Original Text Styling */
+        .classical-text {
+            font-family: "BiauKai", "DFKai-SB", serif;
+            font-size: 1.2rem;
+            line-height: 2;
+            text-align: justify;
+        }
+
+        .classical-text p {
+            margin-bottom: 1.5rem;
+            text-indent: 2em;
+        }
+
+        .note-ref {
+            font-size: 0.7em;
+            color: var(--accent-color);
+            vertical-align: super;
+            margin-left: 2px;
+            cursor: pointer;
+            text-decoration: none;
+            user-select: none; /* Prevent selection for TTS if possible */
+        }
+
+        /* Annotations List */
+        .annotation-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .annotation-list li {
+            padding: 10px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .annotation-list strong {
+            color: var(--accent-color);
+            display: inline-block;
+            width: 30px;
+        }
+
+        /* Quiz Styling */
+        .quiz-question {
+            margin-bottom: 20px;
+            padding: 15px;
+            background: #f9f9f9;
+            border-left: 4px solid var(--primary-color);
+            border-radius: 4px;
+        }
+
+        .quiz-options label {
+            display: block;
+            margin: 8px 0;
+            cursor: pointer;
+            padding: 8px;
+            border-radius: 4px;
+            transition: background 0.2s;
+        }
+
+        .quiz-options label:hover {
+            background: #e8e8e8;
+        }
+
+        .quiz-options input {
+            margin-right: 10px;
+        }
+
+        #submit-quiz {
+            background-color: var(--accent-color);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            font-size: 1rem;
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            width: 100%;
+            margin-top: 20px;
+        }
+
+        #submit-quiz:hover {
+            background-color: #a93226;
+        }
+
+        .result-box {
+            margin-top: 20px;
+            padding: 20px;
+            border-radius: var(--border-radius);
+            text-align: center;
+            font-weight: bold;
+            display: none;
+        }
+
+        .correct { color: green; }
+        .incorrect { color: red; }
+        .explanation {
+            font-size: 0.9rem;
+            color: #666;
+            margin-top: 5px;
+            display: none;
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 600px) {
+            .tab-btn {
+                padding: 10px;
+                font-size: 0.9rem;
+            }
+            .classical-text {
+                font-size: 1.1rem;
+            }
+            .audio-controls {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            .speed-control {
+                margin-left: 0;
+                justify-content: space-between;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>岳飛之少年時代</h1>
+    <p>中國語文科</p>
+</header>
+
+<div class="container">
+    <!-- Navigation Tabs -->
+    <div class="tabs">
+        <button class="tab-btn active" onclick="openTab('text')">原文閱讀</button>
+        <button class="tab-btn" onclick="openTab('notes')">重點註釋</button>
+        <button class="tab-btn" onclick="openTab('analysis')">背景與賞析</button>
+        <button class="tab-btn" onclick="openTab('quiz')">温習測驗</button>
+    </div>
+
+    <!-- Tab 1: Original Text -->
+    <div id="text" class="content-section active">
+        <h2>原文</h2>
+        
+        <!-- Audio Panel -->
+        <div class="audio-panel">
+            <div class="audio-controls">
+                <button class="audio-btn btn-play" onclick="speakText()">🔊 朗讀全文</button>
+                <button class="audio-btn btn-pause" onclick="pauseText()">⏸ 暫停</button>
+                <button class="audio-btn btn-play" onclick="resumeText()">▶ 繼續</button>
+                <button class="audio-btn btn-stop" onclick="stopText()">⏹ 停止</button>
+                
+                <div class="speed-control">
+                    <label for="rate">語速:</label>
+                    <input type="range" id="rate" min="0.5" max="1.5" value="0.9" step="0.1">
+                </div>
+            </div>
+            <div id="voice-status" class="status-msg">正在載入語音...</div>
+        </div>
+
+        <div class="classical-text">
+            <p>
+                岳飛，字鵬舉<span class="note-ref">1</span>，相州湯陰人也<span class="note-ref">2</span>。生時，有大禽若鵠<span class="note-ref">3</span>，飛鳴室上，因以為名<span class="note-ref">4</span>。未彌月<span class="note-ref">5</span>，河決內黃<span class="note-ref">6</span>，水暴至<span class="note-ref">7</span>，母姚氏抱飛坐巨甕<span class="note-ref">8</span>中，衝濤乘流而下，及岸<span class="note-ref">9</span>，得不死。
+            </p>
+            <p>
+                飛少負氣節<span class="note-ref">10</span>，沉厚寡言。天資敏悟，強記書傳<span class="note-ref">11</span>，尤好《左氏春秋》及孫吳兵法<span class="note-ref">12</span>。家貧，拾薪為燭<span class="note-ref">13</span>，誦習達旦不寐<span class="note-ref">14</span>。生有神力，未冠<span class="note-ref">15</span>，能挽<span class="note-ref">16</span>弓三百斤。學射於周同<span class="note-ref">17</span>。同射三矢<span class="note-ref">18</span>，皆中的<span class="note-ref">19</span>，以示飛<span class="note-ref">20</span>；飛引弓一發，破其筈<span class="note-ref">21</span>；再發，又中。同大驚，以所愛良弓贈之。飛由是益自練習<span class="note-ref">22</span>，盡得同術<span class="note-ref">23</span>。
+            </p>
+            <p>
+                未幾，同死，飛悲慟不已<span class="note-ref">24</span>。每值朔望<span class="note-ref">25</span>，必具酒肉<span class="note-ref">26</span>，詣<span class="note-ref">27</span>同墓，奠而泣<span class="note-ref">28</span>；又引同所贈弓，發三矢，乃酹<span class="note-ref">29</span>。父知而義<span class="note-ref">30</span>之，撫其背曰︰「使汝異日得為時用<span class="note-ref">31</span>，其殉國死義乎<span class="note-ref">32</span>？」應曰︰「惟大人許兒以身報國家<span class="note-ref">33</span>，何事不可為！」
+            </p>
+        </div>
+    </div>
+
+    <!-- Tab 2: Annotations -->
+    <div id="notes" class="content-section">
+        <h2>註釋詳解</h2>
+        <ul class="annotation-list">
+            <li><strong>1</strong> 字：古人成年（二十歲）後另取的別名，其意思往往與「名」有關聯。</li>
+            <li><strong>2</strong> 相州湯陰人也：河南省湯陰縣人。</li>
+            <li><strong>3</strong> 鵠：天鵝。</li>
+            <li><strong>4</strong> 因以為名：因此取名為「飛」。</li>
+            <li><strong>5</strong> 彌月：指嬰兒出生滿一個月。</li>
+            <li><strong>6</strong> 河決內黃：黃河在內黃決堤。</li>
+            <li><strong>7</strong> 水暴至：河水突然湧到。暴：突然。</li>
+            <li><strong>8</strong> 甕：陶製盛器，小口大腹。</li>
+            <li><strong>9</strong> 及岸：到達岸邊。</li>
+            <li><strong>10</strong> 負氣節：懷有志氣和節操。</li>
+            <li><strong>11</strong> 強記書傳：能熟記所誦經籍。</li>
+            <li><strong>12</strong> 孫吳兵法：春秋時孫武和戰國時吳起的兵法書。</li>
+            <li><strong>13</strong> 拾薪為燭：拾取柴枝作為照明之用。</li>
+            <li><strong>14</strong> 寐：睡覺。</li>
+            <li><strong>15</strong> 未冠：還未成年（古代男子二十歲行加冠禮）。</li>
+            <li><strong>16</strong> 挽：拉開。</li>
+            <li><strong>17</strong> 學射於周同：向周同學習射箭。</li>
+            <li><strong>18</strong> 矢：箭。</li>
+            <li><strong>19</strong> 的：鵠的、靶心。</li>
+            <li><strong>20</strong> 示：演示。</li>
+            <li><strong>21</strong> 筈：箭尾。破其筈即射中前箭的箭尾。</li>
+            <li><strong>22</strong> 由是益自練習：從此更加努力練習。</li>
+            <li><strong>23</strong> 盡得同術：學盡周同的射箭技法。</li>
+            <li><strong>24</strong> 悲慟不已：極度悲傷，不能停止。</li>
+            <li><strong>25</strong> 朔望：農曆每月的初一（朔）和十五（望）。</li>
+            <li><strong>26</strong> 具：備辦。</li>
+            <li><strong>27</strong> 詣：前往。</li>
+            <li><strong>28</strong> 奠：向死者供獻祭品拜祭。</li>
+            <li><strong>29</strong> 酹：把酒灑在地上表示祭奠。</li>
+            <li><strong>30</strong> 義：合宜，此指父親嘉許岳飛行事合乎正義。</li>
+            <li><strong>31</strong> 使汝異日得為時用：假使你將來能被時勢所任用。</li>
+            <li><strong>32</strong> 其殉國死義乎：大概會為國捐軀、為正義犧牲吧？</li>
+            <li><strong>33</strong> 大人：對父親之敬稱。</li>
+        </ul>
+    </div>
+
+    <!-- Tab 3: Background & Analysis -->
+    <div id="analysis" class="content-section">
+        <h2>背景與賞析</h2>
+        
+        <h3>1. 作者與出處</h3>
+        <p>本文改寫自元代脫脫主修的《宋史》及南宋章穎著的《南渡十將傳》。改寫者不詳。本文屬於人物傳記，記載了岳飛少年時的事跡。</p>
+
+        <h3>2. 歷史背景</h3>
+        <p>岳飛（公元 1103–1142）是南宋抗金名將。北宋亡後，他率領「岳家軍」多次收復失地。惜被宋高宗與秦檜以「莫須有」罪名殺害。宋孝宗時昭雪，謚武穆，後追封鄂王。</p>
+
+        <h3>3. 文章賞析重點</h3>
+        <ul>
+            <li><strong>不凡際遇：</strong>出生時有大禽若鵠飛鳴，未滿月即遇水災，坐巨甕倖存。預示其將來必有作為。</li>
+            <li><strong>勤奮好學：</strong>家貧無燭，拾薪照明，通宵達旦誦讀《左氏春秋》及孫吳兵法。</li>
+            <li><strong>天賦神力：</strong>未成年能挽弓三百斤。射箭天分極高，能「破其筈」（射破前箭箭尾）。</li>
+            <li><strong>尊師重道：</strong>師父周同死後，每逢初一十五必具酒肉拜祭，並射箭酹酒，不忘師恩。</li>
+            <li><strong>忠義報國：</strong>父親問其志向，岳飛回答「惟大人許兒以身報國家，何事不可為」，展現忠孝兩全的情操。</li>
+        </ul>
+
+        <h3>4. 寫作特色</h3>
+        <p>文字精煉，多用短句（如「水暴至」、「皆中的」），節奏明快。善於透過動作描寫人物（如「撫其背」表現父愛，「奠而泣」表現重情義）。</p>
+    </div>
+
+    <!-- Tab 4: Quiz -->
+    <div id="quiz" class="content-section">
+        <h2>温習測驗</h2>
+        <p>請根據課文內容，選出正確答案。</p>
+        
+        <form id="quiz-form">
+            <!-- Question 1 -->
+            <div class="quiz-question">
+                <p>1. 岳飛出生時發生了什麼異象，導致他取名為「飛」？</p>
+                <div class="quiz-options">
+                    <label><input type="radio" name="q1" value="A"> A. 夢見飛龍在天</label>
+                    <label><input type="radio" name="q1" value="B"> B. 有大禽若鵠，飛鳴室上</label>
+                    <label><input type="radio" name="q1" value="C"> C. 滿室紅光，香氣撲鼻</label>
+                    <label><input type="radio" name="q1" value="D"> D. 喜鵲在門前築巢</label>
+                </div>
+                <div class="explanation" id="exp-q1">答案：B。原文：「生時，有大禽若鵠，飛鳴室上，因以為名。」</div>
+            </div>
+
+            <!-- Question 2 -->
+            <div class="quiz-question">
+                <p>2. 文中提到岳飛「拾薪為燭」，這反映了他什麼樣的特質？</p>
+                <div class="quiz-options">
+                    <label><input type="radio" name="q2" value="A"> A. 身體強壯，力氣很大</label>
+                    <label><input type="radio" name="q2" value="B"> B. 喜歡在夜間活動</label>
+                    <label><input type="radio" name="q2" value="C"> C. 家境貧寒但勤奮好學</label>
+                    <label><input type="radio" name="q2" value="D"> D. 孝順父母，幫忙家務</label>
+                </div>
+                <div class="explanation" id="exp-q2">答案：C。原文：「家貧，拾薪為燭，誦習達旦不寐。」</div>
+            </div>
+
+            <!-- Question 3 -->
+            <div class="quiz-question">
+                <p>3. 岳飛向周同學習射箭，下列哪項描述展示了岳飛青出於藍的技藝？</p>
+                <div class="quiz-options">
+                    <label><input type="radio" name="q3" value="A"> A. 未冠，能挽弓三百斤</label>
+                    <label><input type="radio" name="q3" value="B"> B. 同射三矢，皆中的</label>
+                    <label><input type="radio" name="q3" value="C"> C. 飛引弓一發，破其筈</label>
+                    <label><input type="radio" name="q3" value="D"> D. 以所愛良弓贈之</label>
+                </div>
+                <div class="explanation" id="exp-q3">答案：C。「破其筈」指岳飛射出的箭射破了周同射在靶心的箭尾，顯示其精準度極高。</div>
+            </div>
+
+            <!-- Question 4 -->
+            <div class="quiz-question">
+                <p>4. 「每值朔望，必具酒肉，詣同墓，奠而泣。」這句話表現了岳飛哪種品德？</p>
+                <div class="quiz-options">
+                    <label><input type="radio" name="q4" value="A"> A. 尊師重道，重情重義</label>
+                    <label><input type="radio" name="q4" value="B"> B. 迷信鬼神</label>
+                    <label><input type="radio" name="q4" value="C"> C. 喜愛飲酒作樂</label>
+                    <label><input type="radio" name="q4" value="D"> D. 慷慨大方</label>
+                </div>
+                <div class="explanation" id="exp-q4">答案：A。岳飛在老師死後定期拜祭，痛哭流涕，顯示他對恩師的懷念與尊敬。</div>
+            </div>
+
+            <!-- Question 5 -->
+            <div class="quiz-question">
+                <p>5. 父親問岳飛將來是否願意「殉國死義」，岳飛如何回答？</p>
+                <div class="quiz-options">
+                    <label><input type="radio" name="q5" value="A"> A. 兒不敢為也</label>
+                    <label><input type="radio" name="q5" value="B"> B. 惟大人許兒以身報國家，何事不可為</label>
+                    <label><input type="radio" name="q5" value="C"> C. 飛由是益自練習</label>
+                    <label><input type="radio" name="q5" value="D"> D. 兒願為大將軍，光宗耀祖</label>
+                </div>
+                <div class="explanation" id="exp-q5">答案：B。原文：「應曰︰『惟大人許兒以身報國家，何事不可為！』」</div>
+            </div>
+
+            <button type="button" id="submit-quiz" onclick="checkQuiz()">提交答案</button>
+        </form>
+
+        <div id="quiz-result" class="result-box"></div>
+    </div>
+</div>
+
+<script>
+    // Tab Switching Logic
+    function openTab(tabName) {
+        var i, content, tablinks;
+        
+        content = document.getElementsByClassName("content-section");
+        for (i = 0; i < content.length; i++) {
+            content[i].classList.remove("active");
+        }
+        
+        tablinks = document.getElementsByClassName("tab-btn");
+        for (i = 0; i < tablinks.length; i++) {
+            tablinks[i].classList.remove("active");
+        }
+        
+        document.getElementById(tabName).classList.add("active");
+        event.currentTarget.classList.add("active");
+    }
+
+    // Quiz Logic
+    function checkQuiz() {
+        const answers = { q1: 'B', q2: 'C', q3: 'C', q4: 'A', q5: 'B' };
+        let score = 0;
+        let total = 5;
+        let form = document.getElementById('quiz-form');
+        let resultBox = document.getElementById('quiz-result');
+        
+        let explanations = document.getElementsByClassName('explanation');
+        for(let exp of explanations) {
+            exp.style.display = 'none';
+        }
+
+        for (let q in answers) {
+            let selected = form.elements[q].value;
+            let explanationDiv = document.getElementById('exp-' + q);
+            
+            if (selected === answers[q]) {
+                score++;
+                explanationDiv.innerHTML = "<span class='correct'>✅ 答對了！</span> " + explanationDiv.innerText.replace("✅ 答對了！ ", "").replace("❌ 答錯了。 ", "");
+            } else {
+                explanationDiv.innerHTML = "<span class='incorrect'>❌ 答錯了。</span> " + explanationDiv.innerText.replace("✅ 答對了！ ", "").replace("❌ 答錯了。 ", "");
+            }
+            explanationDiv.style.display = 'block';
+        }
+
+        let percentage = (score / total) * 100;
+        let msg = "";
+        if (percentage === 100) msg = "太棒了！你已經完全掌握了課文內容！";
+        else if (percentage >= 60) msg = "做得不錯！再複習一下錯題會更好。";
+        else msg = "加油！建議回到「原文閱讀」與「註釋詳解」再温習一遍。";
+
+        resultBox.style.display = 'block';
+        resultBox.style.backgroundColor = percentage >= 60 ? '#d4edda' : '#f8d7da';
+        resultBox.style.color = percentage >= 60 ? '#155724' : '#721c24';
+        resultBox.innerHTML = `你的得分：${score} / ${total} (${percentage}%)<br>${msg}`;
+    }
+
+    // --- Text-to-Speech (TTS) Logic ---
+    let synth = window.speechSynthesis;
+    let voice = null;
+    let utterance = null;
+    
+    // Clean text without note numbers for reading
+    const cleanText = `
+        岳飛，字鵬舉，相州湯陰人也。生時，有大禽若鵠，飛鳴室上，因以為名。未彌月，河決內黃，水暴至，母姚氏抱飛坐巨甕中，衝濤乘流而下，及岸，得不死。
+        飛少負氣節，沉厚寡言。天資敏悟，強記書傳，尤好《左氏春秋》及孫吳兵法。家貧，拾薪為燭，誦習達旦不寐。生有神力，未冠，能挽弓三百斤。學射於周同。同射三矢，皆中的，以示飛；飛引弓一發，破其筈；再發，又中。同大驚，以所愛良弓贈之。飛由是益自練習，盡得同術。
+        未幾，同死，飛悲慟不已。每值朔望，必具酒肉，詣同墓，奠而泣；又引同所贈弓，發三矢，乃酹。父知而義之，撫其背曰︰「使汝異日得為時用，其殉國死義乎？」應曰︰「惟大人許兒以身報國家，何事不可為！」
+    `;
+
+    // Load Voices
+    function loadVoices() {
+        let voices = synth.getVoices();
+        // Try to find Cantonese (HK) voice
+        voice = voices.find(v => v.lang === 'zh-HK') || 
+                voices.find(v => v.lang === 'yue-HK') ||
+                voices.find(v => v.lang.includes('zh') && v.name.includes('HK')); // Fallback search
+
+        let statusDiv = document.getElementById('voice-status');
+        if (voice) {
+            statusDiv.innerHTML = `✅ 已就緒 (使用語音: ${voice.name})`;
+            statusDiv.style.color = 'green';
+        } else {
+            // Fallback to generic Chinese if no specific HK voice found, but warn user
+            let fallbackVoice = voices.find(v => v.lang === 'zh-CN');
+            if(fallbackVoice) {
+                statusDiv.innerHTML = `⚠️ 未偵測到廣東話語音包，將使用普通話或系統預設 (${fallbackVoice.name})。`;
+            } else {
+                statusDiv.innerHTML = `❌ 未偵測到中文語音包，朗讀功能可能無法使用。`;
+            }
+        }
+    }
+
+    // Initialize voices (browsers load them asynchronously)
+    if (speechSynthesis.onvoiceschanged !== undefined) {
+        speechSynthesis.onvoiceschanged = loadVoices;
+    }
+    loadVoices();
+
+    function speakText() {
+        if (synth.speaking) {
+            console.error('speechSynthesis.speaking');
+            return;
+        }
+
+        if (cleanText !== '') {
+            utterance = new SpeechSynthesisUtterance(cleanText);
+            
+            // Set Voice
+            if (voice) {
+                utterance.voice = voice;
+            } else {
+                utterance.lang = 'zh-HK'; // Try to force lang even if voice obj not found
+            }
+
+            // Set Rate
+            const rate = document.getElementById('rate').value;
+            utterance.rate = rate;
+
+            utterance.onend = function (event) {
+                console.log('SpeechSynthesisUtterance.onend');
+            }
+
+            utterance.onerror = function (event) {
+                console.error('SpeechSynthesisUtterance.onerror');
+            }
+
+            synth.speak(utterance);
+        }
+    }
+
+    function pauseText() {
+        if (synth.speaking && !synth.paused) {
+            synth.pause();
+        }
+    }
+
+    function resumeText() {
+        if (synth.paused) {
+            synth.resume();
+        }
+    }
+
+    function stopText() {
+        if (synth.speaking) {
+            synth.cancel();
+        }
+    }
+    
+    // Ensure speech stops when leaving the page
+    window.onbeforeunload = function() {
+        synth.cancel();
+    };
+</script>
+
+</body>
+</html>
